@@ -20,6 +20,18 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   applicationName: site.name,
+  authors: [site.author],
+  creator: site.author.name,
+  keywords: [
+    "loading orb",
+    "moon loader",
+    "moon phase",
+    "loading animation",
+    "React loader",
+    "progress indicator",
+    "WebGL",
+    "shadcn",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -36,7 +48,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", creator: "@sutharjay0" },
 }
 
 export const viewport: Viewport = {
