@@ -1,5 +1,6 @@
 "use client"
 
+import { SiGithub, SiX, type IconType } from "@icons-pack/react-simple-icons"
 import { useState } from "react"
 import { worldNames, type MoonOrbState, type WorldName } from "moon-orb"
 import { MoonOrb } from "moon-orb/react"
@@ -83,10 +84,12 @@ function pretendVoice() {
 function FooterLink({
   href,
   label,
+  icon: Icon,
   children,
 }: {
   href: string
   label?: string
+  icon?: IconType
   children: string
 }) {
   return (
@@ -95,9 +98,12 @@ function FooterLink({
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="relative text-foreground underline decoration-border underline-offset-4 transition-colors duration-80 outline-none before:absolute before:-inset-x-2 before:-inset-y-3 hover:decoration-current focus-visible:ring-1 focus-visible:ring-(--focus-ring)"
+      className="group relative inline-flex items-center gap-1.5 text-foreground outline-none before:absolute before:-inset-x-2 before:-inset-y-3 focus-visible:ring-1 focus-visible:ring-(--focus-ring)"
     >
-      {children}
+      {Icon && <Icon size={14} title="" aria-hidden />}
+      <span className="underline decoration-border underline-offset-4 transition-colors duration-80 group-hover:decoration-current">
+        {children}
+      </span>
     </a>
   )
 }
@@ -413,13 +419,16 @@ moon.set({ state: "done" })`
           <span>Holds still for visitors who ask for less motion.</span>
         </div>
         <div className="flex gap-5">
-          <span>
-            Made by{" "}
-            <FooterLink href={site.author.url} label="@sutharjay0 on X">
-              @sutharjay0
-            </FooterLink>
-          </span>
-          <FooterLink href={site.repo}>GitHub</FooterLink>
+          <FooterLink
+            href={site.author.url}
+            label="@sutharjay0 on X"
+            icon={SiX}
+          >
+            @sutharjay0
+          </FooterLink>
+          <FooterLink href={site.repo} icon={SiGithub}>
+            GitHub
+          </FooterLink>
         </div>
       </footer>
     </div>
