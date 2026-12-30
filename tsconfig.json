@@ -20,8 +20,8 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "moonling": ["./packages/moonling/src/index.ts"],
-      "moonling/react": ["./packages/moonling/src/react.tsx"]
+      "moon-orb": ["./packages/moon-orb/src/index.ts"],
+      "moon-orb/react": ["./packages/moon-orb/src/react.tsx"]
     }
   },
   "include": [

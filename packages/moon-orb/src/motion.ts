@@ -1,6 +1,6 @@
 import { clamp01, nearestTurn, phaseAngle } from "./phase"
 
-export type MoonlingState =
+export type MoonOrbState =
   "idle" | "thinking" | "listening" | "progress" | "done" | "error"
 
 /** Everything one frame needs to know. */
@@ -15,14 +15,14 @@ export interface Pose {
 }
 
 export interface Goal {
-  state: MoonlingState
+  state: MoonOrbState
   progress: number
   level: number
   speed: number
 }
 
 const RING_SECONDS = 0.9
-const REST: Partial<Record<MoonlingState, number>> = {
+const REST: Partial<Record<MoonOrbState, number>> = {
   idle: 0.72,
   thinking: 0.5,
   listening: 0.62,
@@ -59,7 +59,7 @@ export class Motion {
   private ringTime = -1
   private spin = 0.6
   private time = 0
-  private state: MoonlingState
+  private state: MoonOrbState
 
   constructor(goal: Goal) {
     this.state = goal.state

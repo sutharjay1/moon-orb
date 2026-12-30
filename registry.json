@@ -1,58 +1,58 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "moonling",
-  "homepage": "https://moonling.pages.dev",
+  "name": "moon-orb",
+  "homepage": "https://moon-orb.pages.dev",
   "items": [
     {
-      "name": "moonling",
+      "name": "moon-orb",
       "type": "registry:component",
-      "title": "Moonling",
+      "title": "Moon Orb",
       "description": "Loading orbs that fill like a moon. The lit share of the disc is the progress.",
       "files": [
         {
-          "path": "packages/moonling/src/phase.ts",
+          "path": "packages/moon-orb/src/phase.ts",
           "type": "registry:component",
-          "target": "components/moonling/phase.ts"
+          "target": "components/moon-orb/phase.ts"
         },
         {
-          "path": "packages/moonling/src/worlds.ts",
+          "path": "packages/moon-orb/src/worlds.ts",
           "type": "registry:component",
-          "target": "components/moonling/worlds.ts"
+          "target": "components/moon-orb/worlds.ts"
         },
         {
-          "path": "packages/moonling/src/glsl.ts",
+          "path": "packages/moon-orb/src/glsl.ts",
           "type": "registry:component",
-          "target": "components/moonling/glsl.ts"
+          "target": "components/moon-orb/glsl.ts"
         },
         {
-          "path": "packages/moonling/src/motion.ts",
+          "path": "packages/moon-orb/src/motion.ts",
           "type": "registry:component",
-          "target": "components/moonling/motion.ts"
+          "target": "components/moon-orb/motion.ts"
         },
         {
-          "path": "packages/moonling/src/color.ts",
+          "path": "packages/moon-orb/src/color.ts",
           "type": "registry:component",
-          "target": "components/moonling/color.ts"
+          "target": "components/moon-orb/color.ts"
         },
         {
-          "path": "packages/moonling/src/painter.ts",
+          "path": "packages/moon-orb/src/painter.ts",
           "type": "registry:component",
-          "target": "components/moonling/painter.ts"
+          "target": "components/moon-orb/painter.ts"
         },
         {
-          "path": "packages/moonling/src/moonling.ts",
+          "path": "packages/moon-orb/src/moon-orb.ts",
           "type": "registry:component",
-          "target": "components/moonling/moonling.ts"
+          "target": "components/moon-orb/moon-orb.ts"
         },
         {
-          "path": "packages/moonling/src/index.ts",
+          "path": "packages/moon-orb/src/index.ts",
           "type": "registry:component",
-          "target": "components/moonling/index.ts"
+          "target": "components/moon-orb/index.ts"
         },
         {
-          "path": "packages/moonling/src/react.tsx",
+          "path": "packages/moon-orb/src/react.tsx",
           "type": "registry:component",
-          "target": "components/moonling/react.tsx"
+          "target": "components/moon-orb/react.tsx"
         }
       ]
     }

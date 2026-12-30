@@ -1,13 +1,13 @@
-import { Motion, type Goal, type MoonlingState } from "./motion"
+import { Motion, type Goal, type MoonOrbState } from "./motion"
 import { painter, paintFlat, REACH } from "./painter"
 import { clamp01 } from "./phase"
 import { worlds, type Palette, type WorldName } from "./worlds"
 
-export interface MoonlingOptions {
+export interface MoonOrbOptions {
   /** What the moon is made of. */
   world?: WorldName
   /** What it shows. Defaults to "progress" when `progress` is set, else "idle". */
-  state?: MoonlingState
+  state?: MoonOrbState
   /** 0 to 1. This share of the disc is lit. */
   progress?: number | null
   /** 0 to 1, the loudness while listening. Pass a function to have it read on
@@ -26,9 +26,9 @@ export interface MoonlingOptions {
   flat?: boolean
 }
 
-export interface MoonlingHandle {
+export interface MoonOrbHandle {
   /** Changes the given options and keeps the others. */
-  set(options: MoonlingOptions): void
+  set(options: MoonOrbOptions): void
   destroy(): void
 }
 
@@ -40,7 +40,7 @@ class Moon {
   private motion: Motion
   visible = true
 
-  constructor(public options: MoonlingOptions) {
+  constructor(public options: MoonOrbOptions) {
     this.canvas.setAttribute("aria-hidden", "true")
     this.motion = new Motion(this.goal())
     this.resize()
@@ -155,10 +155,10 @@ function stop() {
 }
 
 /** Puts a moon in the middle of an element. */
-export function createMoonling(
+export function createMoonOrb(
   element: HTMLElement,
-  options: MoonlingOptions = {}
-): MoonlingHandle {
+  options: MoonOrbOptions = {}
+): MoonOrbHandle {
   start()
   const moon = new Moon(options)
   if (getComputedStyle(element).position === "static")

@@ -2,20 +2,20 @@
 
 import { useEffect, useRef, type ComponentProps } from "react"
 import {
-  createMoonling,
-  type MoonlingHandle,
-  type MoonlingOptions,
-} from "./moonling"
+  createMoonOrb,
+  type MoonOrbHandle,
+  type MoonOrbOptions,
+} from "./moon-orb"
 import { clamp01 } from "./phase"
 
-export interface MoonlingProps
-  extends MoonlingOptions, Omit<ComponentProps<"span">, "children" | "ref"> {
+export interface MoonOrbProps
+  extends MoonOrbOptions, Omit<ComponentProps<"span">, "children" | "ref"> {
   /** Says what is loading. Without it a moon that shows no progress is hidden
    *  from screen readers, so put the words next to it. */
   label?: string
 }
 
-export function Moonling({
+export function MoonOrb({
   world,
   state,
   progress,
@@ -29,13 +29,13 @@ export function Moonling({
   label,
   style,
   ...rest
-}: MoonlingProps) {
+}: MoonOrbProps) {
   const host = useRef<HTMLSpanElement>(null)
-  const moon = useRef<MoonlingHandle | null>(null)
+  const moon = useRef<MoonOrbHandle | null>(null)
   const { low, high, glow, night } = colors ?? {}
 
   useEffect(() => {
-    const options: MoonlingOptions = {
+    const options: MoonOrbOptions = {
       world,
       state,
       progress,
@@ -50,7 +50,7 @@ export function Moonling({
       ),
     }
     if (moon.current) moon.current.set(options)
-    else if (host.current) moon.current = createMoonling(host.current, options)
+    else if (host.current) moon.current = createMoonOrb(host.current, options)
   }, [
     world,
     state,

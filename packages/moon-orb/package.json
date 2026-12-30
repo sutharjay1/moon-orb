@@ -1,20 +1,45 @@
 {
-  "name": "moonling",
+  "name": "moon-orb",
   "version": "0.1.0",
   "description": "Loading orbs that fill like a moon. The lit share of the disc is the progress.",
   "type": "module",
   "private": true,
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
   },
   "scripts": {
     "build": "tsup",
     "test": "vitest run"
   },
-  "peerDependencies": { "react": ">=18" },
-  "peerDependenciesMeta": { "react": { "optional": true } },
-  "devDependencies": { "tsup": "^8", "vitest": "^4" }
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "tsup": "^8",
+    "vitest": "^4"
+  },
+  "license": "MIT",
+  "author": "Jay Suthar (https://x.com/sutharjay0)",
+  "homepage": "https://moon-orb.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sutharjay1/moon-orb.git",
+    "directory": "packages/moon-orb"
+  }
 }

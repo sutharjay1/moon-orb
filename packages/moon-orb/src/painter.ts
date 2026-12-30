@@ -74,7 +74,7 @@ class Painter {
     } else if (!gl.isContextLost()) {
       const [, shader] = gl.getAttachedShaders(program) ?? []
       console.error(
-        `Moonling could not draw "${world}".`,
+        `Moon Orb could not draw "${world}".`,
         gl.getProgramInfoLog(program),
         shader && gl.getShaderInfoLog(shader)
       )
@@ -90,7 +90,8 @@ class Painter {
     const loaded = this.load(gl, scene.world)
     if (!loaded) return false
     const { side } = scene
-    if (canvas.width < side) canvas.width = canvas.height = side
+    // A new canvas is 300 by 150, so look at the shorter side.
+    if (canvas.height < side) canvas.width = canvas.height = side
 
     const { program, at } = loaded
     const diameter = side / REACH

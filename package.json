@@ -1,5 +1,5 @@
 {
-  "name": "moonling-site",
+  "name": "moon-orb-site",
   "version": "0.1.0",
   "type": "module",
   "private": true,
@@ -10,13 +10,13 @@
     "predev": "npm run registry",
     "dev": "next dev",
     "build": "npm run registry && next build",
-    "build:lib": "npm run build -w moonling",
-    "test": "npm test -w moonling",
+    "build:lib": "npm run build -w moon-orb",
+    "test": "npm test -w moon-orb",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "registry": "shadcn build",
-    "deploy": "npm run build && wrangler pages deploy out --project-name moonling --branch main"
+    "deploy": "npm run build && wrangler pages deploy out --project-name moon-orb --branch main"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -46,5 +46,12 @@
     "tw-animate-css": "^1.5.0",
     "typescript": "^5",
     "wrangler": "^4.177.0"
+  },
+  "license": "MIT",
+  "author": "Jay Suthar (https://x.com/sutharjay0)",
+  "homepage": "https://moon-orb.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sutharjay1/moon-orb.git"
   }
 }
