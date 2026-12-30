@@ -1,36 +1,36 @@
-# Moonling
+# Moon Orb
 
 Loading orbs for the web that fill like a moon. The lit share of the disc is the progress: 40% done is 40% lit.
 There is a React component and a plain JavaScript version, and neither needs another package.
 
-**[moonling.pages.dev](https://moonling.pages.dev)**
+**[moon-orb.pages.dev](https://moon-orb.pages.dev)**
 
 ![Six moons side by side: chalk, tide, ember, gale, frost and etch, each with more of its disc in the light](docs/worlds.jpg)
 
 ## Install
 
-In a project set up for [shadcn](https://ui.shadcn.com), this copies the source into `components/moonling`:
+In a project set up for [shadcn](https://ui.shadcn.com), this copies the source into `components/moon-orb`:
 
 ```bash
-npx shadcn@latest add https://moonling.pages.dev/r/moonling.json
+npx shadcn@latest add https://moon-orb.pages.dev/r/moon-orb.json
 ```
 
 ## Use it
 
 ```tsx
-import { Moonling } from "@/components/moonling/react"
+import { MoonOrb } from "@/components/moon-orb/react"
 
-<Moonling progress={0.4} label="Uploading photos" />
-<Moonling state="thinking" world="tide" size={16} />
-<Moonling state="listening" level={() => mic.volume} />
+<MoonOrb progress={0.4} label="Uploading photos" />
+<MoonOrb state="thinking" world="tide" size={16} />
+<MoonOrb state="listening" level={() => mic.volume} />
 ```
 
 Without React:
 
 ```js
-import { createMoonling } from "@/components/moonling"
+import { createMoonOrb } from "@/components/moon-orb"
 
-const moon = createMoonling(element, { world: "ember", progress: 0.4 })
+const moon = createMoonOrb(element, { world: "ember", progress: 0.4 })
 moon.set({ state: "done" })
 moon.destroy()
 ```
@@ -82,6 +82,8 @@ A change of state starts from where the moon is, so it never jumps.
 ## Work on it
 
 ```bash
+git clone https://github.com/sutharjay1/moon-orb.git
+cd moon-orb
 npm install
 npm run dev
 ```
@@ -89,16 +91,24 @@ npm run dev
 | Command             | What it does                                                       |
 | ------------------- | ------------------------------------------------------------------ |
 | `npm test`          | Tests the phase and the movement                                   |
-| `npm run build:lib` | Builds the package into `packages/moonling/dist`                   |
+| `npm run build:lib` | Builds the package into `packages/moon-orb/dist`                   |
 | `npm run build`     | Builds the install file and the site into `out/`                   |
-| `npm run deploy`    | Builds and uploads the site to the Cloudflare Pages project `moonling` |
+| `npm run deploy`    | Builds and uploads the site to the Cloudflare Pages project `moon-orb` |
 
-The library is in `packages/moonling/src`, and the page is `components/landing.tsx`. To add a world, add an entry
+The library is in `packages/moon-orb/src`, and the page is `components/landing.tsx`. To add a world, add an entry
 to `worlds.ts` with four colours and two GLSL functions, `relief` and `surface`. The site picks it up by itself.
 
 The live site counts visits and copied commands with Kobbe. The library sends nothing.
 
+Found a bug or drew a new world? [Open an issue](https://github.com/sutharjay1/moon-orb/issues) or a pull request.
+
 ## Credits
 
-The site uses [Fluid Functionalism](https://www.fluidfunctionalism.com) components and
-[Keyline icons](https://keylineicons.com).
+Made by [Jay Suthar](https://x.com/sutharjay0). The site uses
+[Fluid Functionalism](https://www.fluidfunctionalism.com) components and [Keyline icons](https://keylineicons.com),
+both under the MIT licence.
+
+## Licence
+
+[MIT](LICENSE). The components copied into the site have their own notice in
+[THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
