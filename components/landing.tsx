@@ -1,7 +1,7 @@
 "use client"
 
-import { SiGithub, SiX, type IconType } from "@icons-pack/react-simple-icons"
-import { useState } from "react"
+import { SiGithub, SiX } from "@icons-pack/react-simple-icons"
+import { useState, type ReactNode } from "react"
 import { worldNames, type MoonOrbState, type WorldName } from "moon-orb"
 import { MoonOrb } from "moon-orb/react"
 import { InstallButton } from "@/components/install-button"
@@ -84,12 +84,12 @@ function pretendVoice() {
 function FooterLink({
   href,
   label,
-  icon: Icon,
+  icon,
   children,
 }: {
   href: string
   label?: string
-  icon?: IconType
+  icon: ReactNode
   children: string
 }) {
   return (
@@ -100,8 +100,8 @@ function FooterLink({
       aria-label={label}
       className="group relative inline-flex items-center gap-1.5 text-foreground outline-none before:absolute before:-inset-x-2 before:-inset-y-3 focus-visible:ring-1 focus-visible:ring-(--focus-ring)"
     >
-      {Icon && <Icon size={14} title="" aria-hidden />}
-      <span className="underline decoration-border underline-offset-4 transition-colors duration-80 group-hover:decoration-current">
+      {icon}
+      <span className="underline-offset-4 group-hover:underline">
         {children}
       </span>
     </a>
@@ -422,11 +422,24 @@ moon.set({ state: "done" })`
           <FooterLink
             href={site.author.url}
             label="@sutharjay0 on X"
-            icon={SiX}
+            icon={
+              // Square and thin, so a little smaller and heavier than the round mark.
+              <SiX
+                size={10}
+                stroke="currentColor"
+                strokeWidth={0.8}
+                className="overflow-visible"
+                title=""
+                aria-hidden
+              />
+            }
           >
             @sutharjay0
           </FooterLink>
-          <FooterLink href={site.repo} icon={SiGithub}>
+          <FooterLink
+            href={site.repo}
+            icon={<SiGithub size={11} title="" aria-hidden />}
+          >
             GitHub
           </FooterLink>
         </div>
