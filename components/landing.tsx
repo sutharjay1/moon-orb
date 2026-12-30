@@ -427,6 +427,7 @@ moon.set({ state: "done" })`
               <SiX
                 size={10}
                 stroke="currentColor"
+                // eslint-disable-next-line ff/icon-stroke -- a filled logo, not a line icon
                 strokeWidth={0.8}
                 className="overflow-visible"
                 title=""
