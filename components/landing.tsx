@@ -98,7 +98,7 @@ function FooterLink({
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className="group relative inline-flex items-center gap-2 text-foreground outline-none before:absolute before:-inset-x-2 before:-inset-y-3 focus-visible:ring-1 focus-visible:ring-(--focus-ring)"
+      className="group relative inline-flex items-center gap-1.5 text-foreground outline-none before:absolute before:-inset-x-2 before:-inset-y-3 focus-visible:ring-1 focus-visible:ring-(--focus-ring)"
     >
       {icon}
       <span className="underline-offset-4 group-hover:underline">
@@ -418,14 +418,14 @@ moon.set({ state: "done" })`
           <span>7 KB gzipped. Draws a flat moon where there is no GPU.</span>
           <span>Holds still for visitors who ask for less motion.</span>
         </div>
-        <div className={cn(typeClass("title"), "flex gap-6")}>
+        <div className="flex gap-6">
           <FooterLink
             href={site.author.url}
             label="@sutharjay0 on X"
             icon={
-              // Square and thin, so a little smaller and heavier than the round mark.
+              // Its lines are thin, so a little heavier to match the solid mark.
               <SiX
-                size={18}
+                size={16}
                 stroke="currentColor"
                 // eslint-disable-next-line ff/icon-stroke -- a filled logo, not a line icon
                 strokeWidth={0.5}
@@ -439,7 +439,7 @@ moon.set({ state: "done" })`
           </FooterLink>
           <FooterLink
             href={site.repo}
-            icon={<SiGithub size={20} title="" aria-hidden />}
+            icon={<SiGithub size={16} title="" aria-hidden />}
           >
             GitHub
           </FooterLink>
