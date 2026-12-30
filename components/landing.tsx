@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { worldNames, type MoonlingState, type WorldName } from "moonling"
-import { Moonling } from "moonling/react"
+import { worldNames, type MoonOrbState, type WorldName } from "moon-orb"
+import { MoonOrb } from "moon-orb/react"
 import { InstallButton } from "@/components/install-button"
 import { ThemeButton } from "@/components/theme-button"
 import { CodeBlock } from "@/components/ui/code-block"
@@ -16,7 +16,7 @@ import { installCommand, site } from "@/lib/site"
 import { typeClass } from "@/lib/type-scale"
 import { cn } from "@/lib/utils"
 
-type Shown = Exclude<MoonlingState, "idle">
+type Shown = Exclude<MoonOrbState, "idle">
 
 const states: {
   id: Shown
@@ -80,6 +80,28 @@ function pretendVoice() {
   )
 }
 
+function FooterLink({
+  href,
+  label,
+  children,
+}: {
+  href: string
+  label?: string
+  children: string
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      className="relative text-foreground underline decoration-border underline-offset-4 transition-colors duration-80 outline-none before:absolute before:-inset-x-2 before:-inset-y-3 hover:decoration-current focus-visible:ring-1 focus-visible:ring-(--focus-ring)"
+    >
+      {children}
+    </a>
+  )
+}
+
 export function Landing() {
   const shape = useShape()
   const [world, setWorld] = useState<WorldName>("chalk")
@@ -104,17 +126,17 @@ export function Landing() {
       : { react: `state="${state.id}"`, plain: `state: "${state.id}"` }
   const level = state.id === "listening"
 
-  const react = `import { Moonling } from "@/components/moonling/react"
+  const react = `import { MoonOrb } from "@/components/moon-orb/react"
 
-<Moonling
+<MoonOrb
   world="${world}"
   ${shown.react}${level ? "\n  level={() => mic.volume}" : ""}
   size={48}
   label="Uploading photos"
 />`
-  const plain = `import { createMoonling } from "@/components/moonling"
+  const plain = `import { createMoonOrb } from "@/components/moon-orb"
 
-const moon = createMoonling(element, {
+const moon = createMoonOrb(element, {
   world: "${world}",
   ${shown.plain},${level ? "\n  level: () => mic.volume," : ""}
   size: 48,
@@ -129,7 +151,7 @@ moon.set({ state: "done" })`
           className={cn(typeClass("title"), "flex items-center gap-2.5")}
           style={heading}
         >
-          <Moonling world={world} state="idle" size={20} />
+          <MoonOrb world={world} state="idle" size={20} />
           {site.name}
         </span>
         <ThemeButton />
@@ -155,13 +177,13 @@ moon.set({ state: "done" })`
                   "max-w-[38ch] text-pretty text-muted-foreground"
                 )}
               >
-                Moonling draws loading orbs as small moons. The lit share of the
+                Moon Orb draws loading orbs as small moons. The lit share of the
                 disc is the progress, so people can read it at a glance.
               </p>
               <InstallButton />
             </div>
             <div className="flex justify-center py-6 sm:p-4">
-              <Moonling
+              <MoonOrb
                 {...moon}
                 size={264}
                 label={`A moon that shows: ${state.line(percent)}`}
@@ -225,7 +247,7 @@ moon.set({ state: "done" })`
                       onChange={() => setWorld(name)}
                       className="sr-only"
                     />
-                    <Moonling
+                    <MoonOrb
                       {...moon}
                       world={name}
                       size={44}
@@ -268,7 +290,7 @@ moon.set({ state: "done" })`
                 "flex items-center gap-2.5 tabular-nums"
               )}
             >
-              <Moonling {...moon} size={16} role="presentation" aria-hidden />
+              <MoonOrb {...moon} size={16} role="presentation" aria-hidden />
               {state.line(percent)}
             </p>
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-8">
@@ -277,7 +299,7 @@ moon.set({ state: "done" })`
                   key={size}
                   className="flex flex-col items-center gap-4 max-sm:last:hidden"
                 >
-                  <Moonling
+                  <MoonOrb
                     {...moon}
                     size={size}
                     role="presentation"
@@ -383,11 +405,22 @@ moon.set({ state: "done" })`
       <footer
         className={cn(
           typeClass("caption"),
-          "flex flex-wrap justify-between gap-x-6 gap-y-1 text-muted-foreground"
+          "flex flex-wrap items-end justify-between gap-x-6 gap-y-4 text-muted-foreground"
         )}
       >
-        <span>7 KB gzipped. Draws a flat moon where there is no GPU.</span>
-        <span>Holds still for visitors who ask for less motion.</span>
+        <div className="flex flex-col gap-1">
+          <span>7 KB gzipped. Draws a flat moon where there is no GPU.</span>
+          <span>Holds still for visitors who ask for less motion.</span>
+        </div>
+        <div className="flex gap-5">
+          <span>
+            Made by{" "}
+            <FooterLink href={site.author.url} label="@sutharjay0 on X">
+              @sutharjay0
+            </FooterLink>
+          </span>
+          <FooterLink href={site.repo}>GitHub</FooterLink>
+        </div>
       </footer>
     </div>
   )
